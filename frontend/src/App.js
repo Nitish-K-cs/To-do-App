@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Navbar from './Navbar';
 import './App.css';
 
 function App() {
@@ -125,6 +126,7 @@ function App() {
   return (
     <div className="container">
       <div id="task-container">
+        <Navbar />
         <div id="form-wrapper">
           <form onSubmit={handleSubmit} id="form">
             <div className="flex-wrapper">
