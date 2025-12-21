@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'rest_framework',
 
     'corsheaders',
+
+    'rest_framework_simplejwt',
 ]
 
 MIDDLEWARE = [
@@ -55,6 +57,15 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'corsheaders.middleware.CorsMiddleware',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'api.authentication.CookieJWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',       
+    ],
+}
 
 ROOT_URLCONF = 'backend.urls'
 
@@ -124,9 +135,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 CORS_ORIGIN_WHITELIST = [
-    "http://localhost:3000" ,
-    "http://localhost:5173"
+    "http://localhost:3000",
+    "http://localhost:5173",
 ]
+
+CORS_ALLOW_CREDENTIALS = True
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
